@@ -1,0 +1,22 @@
+# Render Blueprint: deploys the site as one web service. Set the secret values in the Render dashboard.
+services:
+  - type: web
+    name: taste-heaven
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TRUST_PROXY
+        value: 1
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: VITE_SITE_URL
+        sync: false

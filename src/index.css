@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bodoni-moda/opsz.css";
+@import "@fontsource-variable/bodoni-moda/opsz-italic.css";
+@import "@fontsource-variable/jost";
+@import "@fontsource/noto-naskh-arabic/arabic-400.css";
+@import "@fontsource/noto-naskh-arabic/arabic-600.css";
+@import "@fontsource/tajawal/arabic-300.css";
+@import "@fontsource/tajawal/arabic-400.css";
+
+@theme {
+  --color-ink: #0c0b0a;
+  --color-coal: #151311;
+  --color-ash: #1f1c19;
+  --color-line: #35302a;
+  --color-gold: #c9b180;
+  --color-gold-soft: #e2d2ab;
+  --color-ivory: #efe8da;
+  --color-stone: #a89f8f;
+  --color-rose: #e59a8b;
+  --color-sage: #a9c49a;
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: "Jost Variable", "Century Gothic", system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-ink); scroll-behavior: smooth; color-scheme: dark; }
+  body { font-family: var(--font-sans); font-weight: 300; line-height: 1.7; color: var(--color-ivory); background: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+  /* Bodoni's display cut has hairlines too fine for screens: use a sturdier optical size. */
+  h1, h2, h3, h4, blockquote, .font-display { font-optical-sizing: none; font-variation-settings: "opsz" 32; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  button, [role="button"], select, summary { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+  .section { padding-block: clamp(4.5rem, 10vw, 9rem); }
+  .h-hero { font-size: clamp(2.75rem, 7vw, 6rem); letter-spacing: -0.015em; }
+  .h-section { font-size: clamp(2.1rem, 4.6vw, 3.9rem); letter-spacing: -0.01em; }
+  .h-card { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+  .lede { font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--color-stone); max-width: 36rem; }
+  .muted { color: var(--color-stone); }
+  .price { font-family: var(--font-display); color: var(--color-gold); font-variant-numeric: lining-nums; font-optical-sizing: none; font-variation-settings: "opsz" 14; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .7rem 1.8rem; border: 1px solid var(--color-gold); font-size: .95rem; font-weight: 400; letter-spacing: .04em; position: relative; isolation: isolate; overflow: hidden; transition: color .35s, border-color .35s, opacity .2s; }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform .45s cubic-bezier(.7,0,.2,1); }
+  .btn:hover:not(:disabled)::before { transform: scaleY(1); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-gold { background: var(--color-gold); color: var(--color-ink); }
+  .btn-gold::before { background: var(--color-ivory); }
+  .btn-line { color: var(--color-ivory); }
+  .btn-line::before { background: var(--color-gold); }
+  .btn-line:hover:not(:disabled) { color: var(--color-ink); }
+  .btn-quiet { border-color: var(--color-line); color: var(--color-ivory); }
+  .btn-quiet::before { background: var(--color-ash); }
+  .btn-sm { min-height: 2.5rem; padding: .35rem 1rem; font-size: .85rem; }
+  .link { color: var(--color-gold-soft); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-gold) 45%, transparent); text-underline-offset: .35em; transition: text-decoration-color .3s; }
+  .link:hover { text-decoration-color: var(--color-gold-soft); }
+
+  .field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+  .field > label, .label { font-size: .875rem; color: var(--color-stone); }
+  .input { width: 100%; min-height: 3rem; background: var(--color-coal); border: 1px solid var(--color-line); border-radius: 2px; padding: .65rem .9rem; color: var(--color-ivory); font: inherit; transition: border-color .25s; }
+  .input:hover { border-color: #554c3f; }
+  .input:focus { border-color: var(--color-gold); }
+  .input[aria-invalid="true"] { border-color: var(--color-rose); }
+  textarea.input { min-height: 7rem; resize: vertical; }
+  .error-text { color: var(--color-rose); font-size: .85rem; }
+
+  .zoom { overflow: hidden; }
+  .zoom img { transition: transform 1.2s cubic-bezier(.2,.6,.2,1); }
+  .zoom:hover img, a:focus-visible .zoom img, a:hover .zoom img { transform: scale(1.06); }
+
+  .rule { height: 1px; background: var(--color-line); border: 0; }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .admin-table th { text-align: start; font-weight: 400; color: var(--color-stone); padding: .7rem .8rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .admin-table td { padding: .8rem; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  @media (max-width: 767px) {
+    .admin-table thead { display: none; }
+    .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+    .admin-table tr { border: 1px solid var(--color-line); margin-bottom: .9rem; padding: .4rem 0; }
+    .admin-table td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 0; padding: .4rem .9rem; text-align: end; overflow-wrap: anywhere; }
+    .admin-table td::before { content: attr(data-label); color: var(--color-stone); text-align: start; flex-shrink: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* Arabic: right-to-left layout, Arabic typefaces, and no letter-spacing (it breaks the joined letters). */
+:lang(ar) { --font-display: "Noto Naskh Arabic", "Bodoni Moda Variable", serif; --font-sans: "Tajawal", "Jost Variable", system-ui, sans-serif; }
+:lang(ar) * { letter-spacing: 0 !important; }
+:lang(ar) body { line-height: 1.85; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) h4 { line-height: 1.35; font-weight: 600; }
+[dir="rtl"] .flip { transform: scaleX(-1); }
