@@ -48,6 +48,11 @@ export const MENU: MenuItem[] = [
   item('beverages', 'Rosemary Citrus Cooler', 500, IMG.cocktailRosemary, 'Citrus, rosemary and tonic over hand-cut ice.', 'Lemon, Lime, Rosemary, Tonic', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
   item('beverages', 'Strawberry Rose Cooler', 500, IMG.cocktailPink, 'Fresh strawberry, rose water and soda.', 'Strawberry, Rose water, Lime, Soda', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
   item('beverages', 'Blood Orange Pressé', 470, IMG.cocktailOrange, 'Pressed blood orange with a dried citrus wheel.', 'Blood orange, Rosemary, Sparkling water', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free'], { out: true }),
+    item('beverages', 'Still Water', 60, '', 'Chilled still mineral water.', 'Mineral water', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
+  item('beverages', 'Sparkling Water', 90, '', 'Chilled sparkling mineral water with a slice of lemon.', 'Sparkling mineral water, Lemon', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
+  item('beverages', 'Cola', 80, '', 'Classic cola served over ice.', 'Cola, Ice', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
+  item('beverages', 'Lemon-Lime Soda', 80, '', 'Crisp lemon and lime soda served over ice.', 'Lemon-lime soda, Ice', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
+  item('beverages', 'Orange Soda', 80, '', 'Sweet orange soda served over ice.', 'Orange soda, Ice', ['vegan', 'vegetarian', 'gluten-free', 'dairy-free']),
 
 ];
 
