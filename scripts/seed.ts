@@ -11,7 +11,7 @@ if (await Info.exists({ _id: '1' })) {
     'heaven-garden': [22, 260, 780], 'velvet-pumpkin-veloute': [18, 240, 670], 'cured-beef-aged-parmesan': [26, 280, 900], 'oysters-on-ice': [28, 290, 950],
     'rack-of-lamb': [58], 'honey-lacquered-duck': [52], 'wild-mushroom-black-truffle': [44, 370, 1410],
     'glazed-salmon': [46, 380, 1460], 'butter-poached-lobster': [72], 'sea-bass-with-spring-asparagus': [54], 'gratinated-scallops': [38, 330, 1240],
-    'sea-bass-with-spring-asparagus': [54], 'heaven-fire-ribeye': [86], 'charred-sirloin-garden-leaves': [62], 'grilled-lamb-chops': [56],
+    'heaven-fire-ribeye': [86], 'charred-sirloin-garden-leaves': [62], 'grilled-lamb-chops': [56],
     'truffle-fettuccine': [39, 345, 1270], 'lobster-tagliatelle': [48, 390, 1520], 'san-marzano-rigatoni': [29, 295, 980],
     'heaven-tiramisu': [18, 240, 670], 'dark-chocolate-heart': [21, 255, 750], 'citrus-olive-oil': [16, 230, 610],
     'rosemary-citrus-cooler': [12, 210, 500], 'strawberry-rose-cooler': [12, 210, 500], 'blood-orange-presse': [11, 205, 470],
