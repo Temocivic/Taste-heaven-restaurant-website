@@ -590,7 +590,6 @@ export const AR: Record<string, string> = {
   "Herb-crusted rack of lamb": "ضلوع ضأن بقشرة الأعشاب",
   "Tables laid in the dining room": "طاولات مهيّأة في قاعة الطعام",
   "Finishing a plate with tweezers": "إنهاء طبق باستخدام ملقط",
-  "A table set for dinner": "طاولة مهيّأة للعشاء",
   "A long table set with plates and candles": "طاولة طويلة مهيّأة بالأطباق والشموع",
   "Lobster in butter sauce": "كركند بصلصة الزبدة",
   "Garnishing with fresh herbs": "تزيين بالأعشاب الطازجة",
