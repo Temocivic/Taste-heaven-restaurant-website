@@ -20,11 +20,11 @@ if (await Info.exists({ _id: '1' })) {
     const previous = previousPrices.get(id);
     return previous === undefined ? [] : [{ updateOne: { filter: { _id: id, price: { $in: previous } }, update: { $set: { price } } } }];
   }));
-  const underpricedItems = await MenuItem.find({ price: { $lt: 460 } }).select('_id price').lean();
-  await MenuItem.bulkWrite(underpricedItems.map(({ _id, price }) => ({
-    updateOne: { filter: { _id, price }, update: { $set: { price: Math.max(460, Math.round(200 + (price - 10) * 5)) } } },
+ const newDrinks = ['still-water', 'sparkling-water', 'cola', 'lemon-lime-soda', 'orange-soda'];
+  await MenuItem.bulkWrite(seed.MENU.filter(({ id }) => newDrinks.includes(id)).map(({ id, ...row }) => ({
+    updateOne: { filter: { _id: id }, update: { $setOnInsert: row }, upsert: true },
   })));
-  console.log('Updated legacy menu prices to EGP. Prices already above the minimum were left unchanged.');
+  console.log('Menu updated: old prices converted to EGP and new drinks added.');
 } else {
   const load = async (model: mongoose.Model<any>, rows: Record<string, unknown>[]) => { // eslint-disable-line @typescript-eslint/no-explicit-any
     await model.bulkWrite(rows.map(({ id, ...row }) => ({ updateOne: { filter: { _id: id as string }, update: { $setOnInsert: row }, upsert: true } })));
