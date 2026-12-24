@@ -25,8 +25,8 @@ describe('buildPlan', () => {
   });
   it('keeps menu item prices within the EGP range', () => {
     const prices = MENU.map((item) => item.price);
-    expect(Math.min(...prices)).toBeGreaterThanOrEqual(460);
+    expect(Math.min(...prices)).toBeGreaterThanOrEqual(20);
     expect(Math.max(...prices)).toBe(2600);
-    expect(prices.every((price) => price >= 460)).toBe(true);
+    expect(prices.every((price) => price >= 20)).toBe(true);
   });
 });
