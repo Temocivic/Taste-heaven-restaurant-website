@@ -30,7 +30,7 @@ const image = z.string().max(600).refine((s) => s === '' || /^https:\/\//.test(s
 const link = z.union([z.literal(''), z.string().max(300).startsWith('https://')]);
 const five = z.number().int().multipleOf(5);
 export const menuItem = z.object({
-  name: str(120, 2), name_ar: str(120).default(''), description: str(2000), description_ar: str(2000).default(''), ingredients_ar: z.array(str(120, 1)).max(50).default([]), price: z.number().min(460).max(2600), category_id: str(80, 1), ingredients: z.array(str(120, 1)).max(50),
+  name: str(120, 2), name_ar: str(120).default(''), description: str(2000), description_ar: str(2000).default(''), ingredients_ar: z.array(str(120, 1)).max(50).default([]), price: z.number().min(20).max(2600), category_id: str(80, 1), ingredients: z.array(str(120, 1)).max(50),
   dietary: z.array(z.enum(DIETARY as [string, ...string[]])), chef_recommended: z.boolean(), signature: z.boolean(), chef_special: z.boolean(),
   available: z.boolean(), image_url: image, sort_order: z.number().int(),
 });
