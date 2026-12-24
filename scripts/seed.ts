@@ -15,6 +15,7 @@ if (await Info.exists({ _id: '1' })) {
     'truffle-fettuccine': [39, 345, 1270], 'lobster-tagliatelle': [48, 390, 1520], 'san-marzano-rigatoni': [29, 295, 980],
     'heaven-tiramisu': [18, 240, 670], 'dark-chocolate-heart': [21, 255, 750], 'citrus-olive-oil': [16, 230, 610],
     'rosemary-citrus-cooler': [12, 210, 500], 'strawberry-rose-cooler': [12, 210, 500], 'blood-orange-presse': [11, 205, 470],
+    'still-water': [60], 'sparkling-water': [90], 'cola': [80], 'lemon-lime-soda': [80], 'orange-soda': [80],
   }));
   await MenuItem.bulkWrite(seed.MENU.flatMap(({ id, price }) => {
     const previous = previousPrices.get(id);
@@ -23,6 +24,9 @@ if (await Info.exists({ _id: '1' })) {
  const newDrinks = ['still-water', 'sparkling-water', 'cola', 'lemon-lime-soda', 'orange-soda'];
   await MenuItem.bulkWrite(seed.MENU.filter(({ id }) => newDrinks.includes(id)).map(({ id, ...row }) => ({
     updateOne: { filter: { _id: id }, update: { $setOnInsert: row }, upsert: true },
+  })));
+   await MenuItem.bulkWrite(seed.MENU.filter(({ id }) => newDrinks.includes(id)).map(({ id, image_url }) => ({
+    updateOne: { filter: { _id: id, image_url: '' }, update: { $set: { image_url } } },
   })));
   console.log('Menu updated: old prices converted to EGP and new drinks added.');
 } else {
