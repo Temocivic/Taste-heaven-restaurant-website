@@ -159,9 +159,9 @@ describe.skipIf(!uri)('API on a real database', () => {
     await boss('POST', '/auth/login', { email: 'boss@example.com', password: 'Sup3rSecret' });
     const first = await boss('GET', '/admin/menu_items?page=1&limit=5');
     expect(first.body.rows).toHaveLength(5);
-    expect(first.body.total).toBe(27);
+    expect(first.body.total).toBe(28);
     const last = await boss('GET', '/admin/menu_items?page=6&limit=5');
-    expect(last.body.rows).toHaveLength(2);
+    expect(last.body.rows).toHaveLength(3);
     expect((await boss('GET', '/admin/menu_items?page=1&q=lobster')).body.total).toBe(2);
     expect((await boss('GET', '/admin/menu_items?page=1&category=pasta')).body.total).toBe(3);
     expect((await boss('GET', '/admin/menu_items?page=1&q=.*')).body.total).toBe(0); // searches are literal, not patterns
