@@ -14,7 +14,8 @@ import { out } from '../views/present';
 
 export const settings = (_req: Request, res: Response) => { res.json({ emailEnabled }); };
 export const categories = async (_req: Request, res: Response) => { res.json((await Category.find({ _id: { $ne: 'wine' } }).sort({ sort_order: 1 }).lean()).map((d) => out(d))); };
-export const menu = async (_req: Request, res: Response) => { res.json((await MenuItem.find({ category_id: { $ne: 'wine' }, $nor: [{ name: /wine|alcohol|champagne|bourbon|whisky|whiskey|vodka|gin|rum|tequila|brandy|cognac|liqueur|beer|sake/i }, { description: /wine|alcohol|champagne|bourbon|whisky|whiskey|vodka|gin|rum|tequila|brandy|cognac|liqueur|beer|sake/i }, { ingredients: /wine|alcohol|champagne|bourbon|whisky|whiskey|vodka|gin|rum|tequila|brandy|cognac|liqueur|beer|sake/i }] }).sort({ sort_order: 1 }).lean()).map((d) => out(d))); };
+const ALCOHOL = /\b(wine|alcohol|champagne|bourbon|whisky|whiskey|vodka|gin|rum|tequila|brandy|cognac|liqueur|beer|sake)\b/i;
+export const menu = async (_req: Request, res: Response) => { res.json((await MenuItem.find({ category_id: { $ne: 'wine' }, $nor: [{ name: ALCOHOL }, { description: ALCOHOL }, { ingredients: ALCOHOL }] }).sort({ sort_order: 1 }).lean()).map((d) => out(d))); };
 export const info = async (_req: Request, res: Response) => { res.json(await loadInfo()); };
 export const hours = async (_req: Request, res: Response) => { res.json((await Hours.find().sort({ weekday: 1 }).lean()).map((d) => out(d))); };
 export const offers = async (_req: Request, res: Response) => { res.json((await Offer.find({ active: true, valid_until: { $gte: restaurantNow().date }, $nor: [{ title: /wine|alcohol|champagne/i }, { description: /wine|alcohol|champagne/i }] }).lean()).map((d) => out(d))); };
