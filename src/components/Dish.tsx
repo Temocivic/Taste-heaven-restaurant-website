@@ -35,7 +35,7 @@ export function DishRow({ dish }: { dish: MenuItem }) {
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {dish.chef_recommended && <Recommended />}
           {!dish.available && <span className="text-rose">{t("Not available today")}</span>}
-          {dish.dietary.length > 0 && <span className="muted capitalize">{dish.dietary.map((d) => t(d)).join(getLang() === 'ar' ? '، ' : ', ')}</span>}
+          {dish.category_id !== 'beverages' && dish.dietary.length > 0 && <span className="muted capitalize">{dish.dietary.map((d) => t(d)).join(getLang() === 'ar' ? '، ' : ', ')}</span>}
         </div>
       </div>
     </Link>
