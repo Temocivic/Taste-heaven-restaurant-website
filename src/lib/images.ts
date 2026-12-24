@@ -56,6 +56,11 @@ export const IMG = {
   cocktailRosemary: u('1609951651556-5334e2706168'),
   cocktailPink: u('1592858167090-2473780d894d'),
   cocktailOrange: u('1570598912132-0ba1dc952b7d'),
+  stillWater: u('1634976241915-f8e4100029ed'),
+  sparklingWater: u('1621330716555-5cad596c4562'),
+  cola: u('1636144832475-0d81f893354d'),
+  lemonLimeSoda: u('1513558161293-cdaf765ed2fd'),
+  orangeSoda: u('1689066117649-0ca9762fc92c'),
 };
 
 export function sized(src: string, width: number) {
