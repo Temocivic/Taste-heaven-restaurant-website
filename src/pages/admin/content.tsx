@@ -18,7 +18,7 @@ export function MenuAdmin() {
   const catName = (id: string) => (() => { const c = cats.data?.find((x) => x.id === id); return c ? loc(c, 'name') : ''; })();
   const fields: FieldSpec[] = [
     { key: 'name', label: t("Dish name"), required: true }, { key: 'name_ar', label: t("Dish name (Arabic)") }, { key: 'category_id', label: t("Category"), type: 'select', required: true, options: (cats.data ?? []).map((c) => [c.id, loc(c, 'name')]) },
-    { key: 'price', label: t("Price"), type: 'number', decimal: false, required: true, min: 460, max: 2600 }, { key: 'sort_order', label: t("Position in menu"), type: 'number' },
+    { key: 'price', label: t("Price"), type: 'number', decimal: false, required: true, min: 20, max: 2600 }, { key: 'sort_order', label: t("Position in menu"), type: 'number' },
     { key: 'description', label: t("Description"), type: 'textarea', required: true }, { key: 'description_ar', label: t("Description (Arabic)"), type: 'textarea' }, { key: 'ingredients', label: t("Ingredients, separated by commas"), type: 'list' }, { key: 'ingredients_ar', label: t("Ingredients in Arabic, separated by commas"), type: 'list' },
     { key: 'dietary', label: t("Dietary information"), type: 'multi', options: DIETARY.map((d) => [d, t(d)]) }, { key: 'image_url', label: t("Photo"), type: 'image' },
     { key: 'available', label: t("Available today"), type: 'checkbox' }, { key: 'chef_recommended', label: t("Chef recommends"), type: 'checkbox' },
